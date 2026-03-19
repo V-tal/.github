@@ -31,33 +31,31 @@ Consolidar um ambiente único para desenvolvimento, versionamento e operação d
 
 ---
 
-## 🔀 Escopo organizacional
+## 🧱 Golden Path
 
-| Organização | Escopo | Objetivo |
-|---|---|---|
-| [V-tal](https://github.com/V-tal) | Engenharia e produtos digitais da **V.tal** | Desenvolvimento, colaboração e evolução contínua dos ativos técnicos |
-| Outras orgs (futuras) | Empresas da holding (ex.: **V.Tal, NIO e Tecto**) | Segregação clara de governança e contexto por empresa |
+A V.tal adota o conceito de *Golden Path* como base para aceleração do desenvolvimento. Repositórios com `template-` no nome contêm scaffolds prontos para:
 
----
-
-## 🧭 Diretrizes de colaboração
-
-- **Commits:** [Conventional Commits](https://www.conventionalcommits.org/)
-- **Branching:** Release Flow (`main` como branch principal)
-- **Pipelines:** GitHub Actions com workflows reutilizáveis
-- **Segurança:** controles contínuos de qualidade e segurança no ciclo de entrega
-- **Operação:** observabilidade e rastreabilidade como padrão
+- APIs em Java Spring Boot com OTEL, CI/CD e Docker seguro
+- Workers em Go e Python
+- Serviços com mensageria (Kafka, Pub/Sub, RabbitMQ)
+- Jobs de dados e ML com Airflow e Vertex AI
 
 ---
 
-## 🤖 Sobre licenças Copilot
+## 🔁 GitOps e Infraestrutura
 
-A gestão dedicada de licenças **GitHub Copilot Enterprise** está centralizada na organização [vtal-copilot-enterprise](https://github.com/vtal-copilot-enterprise).
+A entrega de infraestrutura segue o padrão **GitOps**, com repositórios versionados e reconciliados por ArgoCD ou Crossplane. Todos os componentes seguem práticas de:
 
-Nesta organização ([V-tal](https://github.com/V-tal)), o foco é o ecossistema de engenharia e o desenvolvimento dos produtos e serviços da V.tal. Provê acesso a licenças **GitHub Copilot Business**.
+- Infraestrutura como código (IaC) com Terraform e YAML
+- Pipelines de CI/CD reutilizáveis com GitHub Actions
+- Observabilidade nativa com OTEL, Grafana, Prometheus e Tempo
 
 ---
 
-## 🧭 Construindo o futuro da engenharia na V.tal
+## 📌 Convenções
 
-Este é o ponto de encontro da engenharia de software da V.tal: onde padrões se tornam escala, colaboração se torna velocidade e código se transforma em valor para o negócio.
+- **Commits:** Padrão [Conventional Commits](https://www.conventionalcommits.org/)
+- **Branches:** GitHub Flow (`main` como branch principal)
+- **Pipelines:** armazenadas em `.github/workflows/`
+- **Segurança:** código analisado com GHAS e SonarQube
+- **Boas práticas:** enforced via OPA/Kyverno + GitHub Actions
